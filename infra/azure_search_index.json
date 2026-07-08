@@ -1,0 +1,26 @@
+{
+  "name": "oos-orders",
+  "fields": [
+    {"name": "id", "type": "Edm.String", "key": true, "searchable": false, "filterable": true},
+    {"name": "dot_number", "type": "Edm.String", "searchable": true, "filterable": true, "sortable": true},
+    {"name": "legal_name", "type": "Edm.String", "searchable": true, "filterable": true, "sortable": true},
+    {"name": "dba_name", "type": "Edm.String", "searchable": true, "filterable": true},
+    {"name": "oos_date", "type": "Edm.DateTimeOffset", "filterable": true, "sortable": true},
+    {"name": "oos_reason", "type": "Edm.String", "searchable": true, "filterable": true, "facetable": true},
+    {"name": "status", "type": "Edm.String", "searchable": false, "filterable": true, "facetable": true},
+    {"name": "rescind_date", "type": "Edm.DateTimeOffset", "filterable": true, "sortable": true},
+    {"name": "content", "type": "Edm.String", "searchable": true}
+  ],
+  "semantic": {
+    "configurations": [
+      {
+        "name": "oos-semantic-config",
+        "prioritizedFields": {
+          "titleField": {"fieldName": "legal_name"},
+          "contentFields": [{"fieldName": "content"}],
+          "keywordsFields": [{"fieldName": "oos_reason"}, {"fieldName": "status"}]
+        }
+      }
+    ]
+  }
+}
